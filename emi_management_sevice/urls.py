@@ -19,5 +19,5 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/emi/', include('emi.urls')),      # ← using emi/ prefix
+    path('api/emi/', include('emi_app.urls')),      # ← using emi/ prefix
 ]
