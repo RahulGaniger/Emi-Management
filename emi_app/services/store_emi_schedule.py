@@ -26,8 +26,8 @@ def store_emi_schedule(data):
                 due_date=emi["due_date"],
 
                 emi_amount=emi["emi"],
-                principal_component=emi["principal_paid"],
-                interest_component=emi["interest_paid"],
+                principal_paid=emi["principal_paid"],
+                interest_paid=emi["interest_paid"],
 
                 outstanding_balance=emi["outstanding_balance"],
 
@@ -56,7 +56,7 @@ def store_emi_schedule(data):
         loan_account_id=loan_account_id,
         total_loan_amount=total_payment,
 
-        total_paid=0,
+        # total_paid=0,
         total_principal_paid=0,
         total_interest_paid=0,
 

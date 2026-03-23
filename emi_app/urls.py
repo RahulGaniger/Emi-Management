@@ -1,13 +1,14 @@
 from django.urls import path
 from .views import (
-    LoanEmiScheduleView,
+    StoreEmiScheduleView,
+    GetEmiScheduleView,
     LoanEmiPaymentView,
     LoanSummaryView,
 )
 
 urlpatterns = [
-    path("api/v1/loans/emi/store/", LoanEmiScheduleView.as_view()),
-    path("api/v1/loans/<str:loan_account_id>/emi/", LoanEmiScheduleView.as_view()),
-    path("api/v1/loans/emi/pay/", LoanEmiPaymentView.as_view()),
-    path("api/v1/loans/<str:loan_account_id>/summary/", LoanSummaryView.as_view()),
+    path("api/emi/store/", StoreEmiScheduleView.as_view()),
+    path("api/emi/<str:loan_account_id>/", GetEmiScheduleView.as_view()),
+    path("api/emi/pay/", LoanEmiPaymentView.as_view()),
+    path("api/emi/summary/<str:loan_account_id>/", LoanSummaryView.as_view()),
 ]
