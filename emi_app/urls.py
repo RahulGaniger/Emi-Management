@@ -4,7 +4,9 @@ from .views import (
     GetEmiScheduleView,
     LoanEmiPaymentView,
     LoanSummaryView,
-    TodayDueView
+    TodayDueView,
+    PaymentHistoryView,
+    LoanDashboardView
 )
 
 urlpatterns = [
@@ -12,5 +14,7 @@ urlpatterns = [
     path("api/emi/<str:loan_account_id>/", GetEmiScheduleView.as_view()),
     path("api/pay/", LoanEmiPaymentView.as_view()),
     path("api/emi/summary/<str:loan_account_id>/", LoanSummaryView.as_view()),
-    path("api/loans/today-due/<str:loan_account_id>/",TodayDueView.as_view())
+    path("api/loans/today-due/<str:loan_account_id>/",TodayDueView.as_view()),
+    path("api/payments/history/<str:loan_account_id>/", PaymentHistoryView.as_view()),
+    path("api/loans/dashboard/<str:loan_account_id>/", LoanDashboardView.as_view()),
 ]
