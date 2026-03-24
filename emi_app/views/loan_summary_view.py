@@ -14,7 +14,7 @@ class LoanSummaryView(APIView):
             data = {
                 "loan_account_id": summary.loan_account_id,
                 "total_loan_amount": summary.total_loan_amount,
-                "total_paid": summary.total_paid,
+                # "total_paid": summary.total_paid,
                 "outstanding_amount": summary.outstanding_amount,
                 "next_due_date": summary.next_due_date,
                 "status": summary.status,
