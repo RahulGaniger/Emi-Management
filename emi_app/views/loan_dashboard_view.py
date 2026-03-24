@@ -29,7 +29,7 @@ class LoanDashboardView(APIView):
             "total_loan_amount": summary.total_loan_amount,
             "outstanding_amount": summary.outstanding_amount,
             "total_paid": total_paid,
-            "next_due_date": summary.next_due_date,
+            # "next_due_date": summary.next_due_date,
             "status": summary.status,
         }
 
@@ -39,6 +39,7 @@ class LoanDashboardView(APIView):
             paid_amount__lt=F("total_due"),
             is_active=True
         ).order_by("emi_number").first()
+        next_due_date = next_emi.due_date if next_emi else None
 
         next_emi_data = None
 
