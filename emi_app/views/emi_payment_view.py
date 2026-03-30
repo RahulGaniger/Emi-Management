@@ -19,3 +19,4 @@ class LoanEmiPaymentView(APIView):
                 {"error": str(e)},
                 status=status.HTTP_400_BAD_REQUEST
             )
+        

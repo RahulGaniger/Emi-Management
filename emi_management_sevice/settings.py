@@ -26,8 +26,17 @@ SECRET_KEY = 'django-insecure-*ns5^-&04w^8tjs4^7ez09p@su#)p4=k=nw_f3a8b0@!9)ms96
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "https://neobankfrontend-503377790446.asia-south1.run.app",
+    "https://adminfrontend-503377790446.asia-south1.run.app",
+    "https://transaction-management-service-503377790446.asia-south1.run.app",
+    "https://balance-management-503377790446.asia-south1.run.app",
+    "https://ledger-management-service-503377790446.asia-south1.run.app",
+    "https://branch-management-503377790446.asia-south1.run.app",
+]
 
 # Application definition
 

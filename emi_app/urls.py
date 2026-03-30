@@ -6,7 +6,7 @@ from .views import (
     LoanSummaryView,
     TodayDueView,
     PaymentHistoryView,
-    LoanDashboardView
+    LoanDashboardView,
 )
 
 urlpatterns = [
