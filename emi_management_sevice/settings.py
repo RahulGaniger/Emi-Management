@@ -26,7 +26,24 @@ SECRET_KEY = 'django-insecure-*ns5^-&04w^8tjs4^7ez09p@su#)p4=k=nw_f3a8b0@!9)ms96
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    "http://localhost:3002",
+    "http://127.0.0.1:3002",
+    "http://localhost:3003",
+    "http://127.0.0.1:3003",
+    "http://localhost:8009", 
+    "http://127.0.0.1:8009",
+    "http://127.0.0.1:8002", 
+    "https://adminfrontend-503377790446.asia-south1.run.app",
+    "https://neobankfrontend-503377790446.asia-south1.run.app",
+    "https://platformfrontend-503377790446.asia-south1.run.app",
+    "https://bankuserfrontend-503377790446.asia-south1.run.app",
+]
 
 
 # Application definition

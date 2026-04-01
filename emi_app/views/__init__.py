@@ -2,5 +2,12 @@ from .store_emi_view import StoreEmiScheduleView
 from .emi_payment_view import LoanEmiPaymentView
 from .loan_summary_view import LoanSummaryView
 from .get_emi_view import GetEmiScheduleView
+from .today_due_view import TodayDueView
+from .payment_history_view import PaymentHistoryView
+from .loan_dashboard_view import LoanDashboardView
+from .loan_portfolio_view import LoanPortfolioOverviewView
+from .branch_loan_summary_view import BranchLoanSummaryView
 
-__all__ = ["StoreEmiScheduleView", "LoanEmiPaymentView", "LoanSummaryView", "GetEmiScheduleView"]
+__all__ = ["StoreEmiScheduleView", "LoanEmiPaymentView", "LoanSummaryView", "GetEmiScheduleView", 
+           "TodayDueView", "PaymentHistoryView", "LoanDashboardView", "LoanPortfolioOverviewView", 
+           "BranchLoanSummaryView"]
