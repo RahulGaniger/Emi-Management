@@ -45,6 +45,17 @@ CORS_ALLOWED_ORIGINS = [
     "https://bankuserfrontend-503377790446.asia-south1.run.app",
 ]
 
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002",
+    "https://neobankfrontend-503377790446.asia-south1.run.app",
+    "https://adminfrontend-503377790446.asia-south1.run.app",
+    "https://transaction-management-service-503377790446.asia-south1.run.app",
+    "https://balance-management-503377790446.asia-south1.run.app",
+    "https://ledger-management-service-503377790446.asia-south1.run.app",
+    "https://branch-management-503377790446.asia-south1.run.app",
+]
 
 # Application definition
 
@@ -147,3 +158,5 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+KAFKA_BOOTSTRAP_SERVERS = env('KAFKA_BOOTSTRAP_SERVERS')
