@@ -28,7 +28,9 @@ def make_payment(data):
         raise Exception("EMI already fully paid")
 
     if amount > remaining_due:
-        raise Exception(f"Overpayment not allowed. Remaining due: {remaining_due}")
+        raise Exception(
+            f"Overpayment not allowed for EMI {emi_number}. Remaining due: {remaining_due}"
+        )
 
     # 🔥 Split logic
     interest_due = schedule.interest_paid - Decimal("0")  # total interest for EMI
@@ -66,9 +68,16 @@ def make_payment(data):
     summary.total_amount_paid += amount
     summary.total_principal_paid += principal_paid
     summary.total_interest_paid += interest_paid
-    summary.outstanding_amount -= amount
-    summary.last_payment_date = data.get("payment_date", timezone.now())
 
+    # ✅ Recalculate instead of subtract
+    calculated_outstanding = summary.total_loan_amount - summary.total_amount_paid
+    summary.outstanding_amount = max(calculated_outstanding, Decimal("0.00"))
+    
+    if amount > summary.outstanding_amount:
+        raise Exception(
+            f"Payment exceeds loan outstanding. Remaining: {summary.outstanding_amount}"
+        )
+    summary.last_payment_date = data.get("payment_date", timezone.now())
     summary.save()
 
     return {

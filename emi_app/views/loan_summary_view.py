@@ -16,6 +16,7 @@ class LoanSummaryView(APIView):
                 "total_loan_amount": summary.total_loan_amount,
                 "total_paid": summary.total_amount_paid,
                 "outstanding_amount": summary.outstanding_amount,
+                "outstanding_principal": summary.outstanding_principal,
                 "next_due_date": summary.next_due_date,
                 "status": summary.status,
             }

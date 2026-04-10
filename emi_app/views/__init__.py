@@ -7,7 +7,8 @@ from .payment_history_view import PaymentHistoryView
 from .loan_dashboard_view import LoanDashboardView
 from .loan_portfolio_view import LoanPortfolioOverviewView
 from .branch_loan_summary_view import BranchLoanSummaryView
+from .lending_accounts_view import CustomerLendingAccountsView  
 
 __all__ = ["StoreEmiScheduleView", "LoanEmiPaymentView", "LoanSummaryView", "GetEmiScheduleView", 
            "TodayDueView", "PaymentHistoryView", "LoanDashboardView", "LoanPortfolioOverviewView", 
-           "BranchLoanSummaryView"]
+           "BranchLoanSummaryView", "CustomerLendingAccountsView"]

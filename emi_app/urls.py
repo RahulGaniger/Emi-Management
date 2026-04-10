@@ -8,7 +8,8 @@ from .views import (
     PaymentHistoryView,
     LoanDashboardView,
     LoanPortfolioOverviewView,
-    BranchLoanSummaryView
+    BranchLoanSummaryView,
+    CustomerLendingAccountsView
 )
 
 urlpatterns = [
@@ -21,4 +22,5 @@ urlpatterns = [
     path("api/loans/dashboard/<str:loan_account_id>/", LoanDashboardView.as_view()),
     path("api/loans/portfolio-overview/", LoanPortfolioOverviewView.as_view()),
     path("api/loans/branch-summary/<str:branch_id>/", BranchLoanSummaryView.as_view()),
+    path("api/customers/<str:customer_id>/lending-accounts/", CustomerLendingAccountsView.as_view())
 ]
