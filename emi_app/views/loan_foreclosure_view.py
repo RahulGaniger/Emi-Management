@@ -11,11 +11,7 @@ class ApplyForeclosureView(APIView):
         serializer = LoanForeclosureSerializer(data=request.data)
 
         if serializer.is_valid():
-            serializer.save(
-                created_by=str(request.user)
-                if request.user.is_authenticated
-                else None
-            )
+            serializer.save()
 
             return Response(
                 {
