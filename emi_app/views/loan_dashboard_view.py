@@ -15,9 +15,16 @@ class LoanDashboardView(APIView):
         today = now().date()
 
         # 🔹 1. Loan Summary
-        summary = LoanRepaymentSummary.objects.get(
+        summary = LoanRepaymentSummary.objects.filter(
             loan_account_id=loan_account_id
-        )
+        ).first()
+
+        if not summary:
+            return Response({
+                "status": "error",
+                "message": f"Loan account '{loan_account_id}' not found.",
+                "code": "LOAN_NOT_FOUND"
+            }, status=status.HTTP_404_NOT_FOUND)
 
         total_paid = (
             summary.total_principal_paid +
