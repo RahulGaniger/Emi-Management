@@ -9,6 +9,7 @@ def make_payment(data):
     loan_account_id = data["loan_account_id"]
     emi_number = data["emi_number"]
     amount = Decimal(str(data["amount_paid"]))
+    print(f"Processing payment for Loan Account: {loan_account_id}, EMI: {emi_number}, Amount: {amount}")
 
     # 🔥 Get correct EMI (IMPORTANT FIX)
     schedule = LoanEmiSchedule.objects.select_for_update().get(
