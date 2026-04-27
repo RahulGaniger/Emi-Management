@@ -14,9 +14,10 @@ from .foreclosure_action_view import ForeclosureActionView
 from .fetch_foreclosure_view import ForeclosureListView
 from .fetch_loan_extension_view import LoanExtensionListView
 from .loan_extension_action_view import LoanExtensionActionView
+from .loan_foreclosure_payment_view import LoanForeclosurePaymentView
 
 __all__ = ["StoreEmiScheduleView", "LoanEmiPaymentView", "LoanSummaryView", "GetEmiScheduleView", 
            "TodayDueView", "PaymentHistoryView", "LoanDashboardView", "LoanPortfolioOverviewView", 
            "BranchLoanSummaryView", "CustomerLendingAccountsView", "ApplyForeclosureView", 
            "ApplyLoanExtensionView", "ForeclosureActionView", "ForeclosureListView", 
-           "LoanExtensionListView", "LoanExtensionActionView"]
+           "LoanExtensionListView", "LoanExtensionActionView", "LoanForeclosurePaymentView"]

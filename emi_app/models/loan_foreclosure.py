@@ -8,6 +8,7 @@ class LoanForeclosure(models.Model):
         ("PENDING", "Pending"),
         ("APPROVED", "Approved"),
         ("REJECTED", "Rejected"),
+        ("COMPLETED", "Completed"),
     ]
 
     FEE_TYPE_CHOICES = [

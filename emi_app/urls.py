@@ -13,7 +13,7 @@ from .views import (
     ApplyForeclosureView,
     ApplyLoanExtensionView,
     ForeclosureActionView,
-    ForeclosureListView, LoanExtensionListView, LoanExtensionActionView
+    ForeclosureListView, LoanExtensionListView, LoanExtensionActionView, LoanForeclosurePaymentView
 )
 
 urlpatterns = [
@@ -33,4 +33,5 @@ urlpatterns = [
     path("foreclosure/data/", ForeclosureListView.as_view()),
     path("loan-extension/data/", LoanExtensionListView.as_view()),
     path("loan-extension/action/<str:loan_account_id>/", LoanExtensionActionView.as_view()),
+    path("foreclosure/pay/", LoanForeclosurePaymentView.as_view())
 ]
