@@ -9,6 +9,7 @@ BOOTSTRAP_SERVERS =settings.KAFKA_BOOTSTRAP_SERVERS
 TOPICS = {
   
     "loan-repayment-ledger-posted": "loan-repayment-ledger-posted",
+    "foreclosure-status-changed": "foreclosure-status-changed",
    
     }
 

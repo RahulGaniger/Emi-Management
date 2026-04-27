@@ -1,73 +1,101 @@
 from django.db import transaction
 from django.utils import timezone
 from ..models import LoanForeclosure
+from ..event.foreclosure_event import publish_foreclosure_event
 
-# import your loan + EMI models accordingly
+# adjust imports
+from ..models import LoanEmiSchedule, LoanRepaymentSummary
 
 
 class LoanForeclosurePaymentService:
 
     @staticmethod
     @transaction.atomic
-    def process_payment(foreclosure_id, payment_reference=None):
+    def process_payment(loan_account_id, payment_reference=None):
         try:
-            foreclosure = LoanForeclosure.objects.get(id=foreclosure_id)
+            foreclosure = LoanForeclosure.objects.get(loan_account_id=loan_account_id)
         except LoanForeclosure.DoesNotExist:
-            return {"success": False, "message": "Foreclosure not found"}
+            return {
+                "success": False,
+                "message": "Foreclosure not found"
+            }
 
         # 🔴 Validation
         if foreclosure.status != "APPROVED":
             return {
                 "success": False,
-                "message": "Foreclosure must be approved before payment"
+                "message": "Foreclosure must be approved"
+            }
+
+        if foreclosure.status == "COMPLETED":
+            return {
+                "success": False,
+                "message": "Already completed"
             }
 
         loan_account_id = foreclosure.loan_account_id
 
-        # ✅ STEP 1: Mark foreclosure completed
-        foreclosure.status = "COMPLETED"
-        foreclosure.is_active = False
-        foreclosure.save()
-
-        # ✅ STEP 2: Close loan
-        from ..models import LoanAccount  
-
-        loan = LoanAccount.objects.get(loan_account_id=loan_account_id)
-        loan.status = "CLOSED"
-        loan.closed_at = timezone.now()
-        loan.save()
-
-        # ✅ STEP 3: Update EMI schedule
-        from ..models import LoanEmiSchedule  # adjust import
-
+        # ✅ STEP 1: Update EMI Schedule (LOCAL)
         LoanEmiSchedule.objects.filter(
             loan_account_id=loan_account_id,
-            status="UPCOMING"
+            status__in=["UPCOMING", "OVERDUE"]
         ).update(
             status="PAID",
             paid_date=timezone.now()
         )
 
-        # (Optional) mark all as inactive
+        # Optional: deactivate all
         LoanEmiSchedule.objects.filter(
             loan_account_id=loan_account_id
         ).update(is_active=False)
 
-        # ✅ STEP 4: Update repayment summary
-        from ..models import LoanRepaymentSummary  # adjust import
+        # ✅ STEP 2: Update Repayment Summary (LOCAL)
+        # inside your foreclosure service
 
-        summary = LoanRepaymentSummary.objects.get(
-            loan_account_id=loan_account_id
+        try:
+            summary = LoanRepaymentSummary.objects.get(
+                loan_account_id=loan_account_id
+            )
+
+            # 🔹 Add remaining amounts into paid
+            remaining_principal = summary.outstanding_principal
+            remaining_total = summary.outstanding_amount
+
+            summary.total_principal_paid += remaining_principal
+            summary.total_amount_paid += remaining_total
+
+            # (optional: split interest if you track it separately)
+
+            # 🔹 Zero out outstanding
+            summary.outstanding_principal = 0
+            summary.outstanding_amount = 0
+
+            # 🔹 Status update
+            summary.status = "FORECLOSED"
+
+            # 🔹 No more dues
+            summary.next_due_date = None
+
+            # 🔹 Payment tracking
+            summary.last_payment_date = timezone.now()
+
+            summary.save()
+
+        except LoanRepaymentSummary.DoesNotExist:
+            pass
+
+        # ✅ STEP 3: Mark Foreclosure COMPLETED
+        foreclosure.status = "COMPLETED"
+        foreclosure.is_active = False
+        foreclosure.save()
+
+        # ✅ STEP 4: Publish Kafka Event (REMOTE SERVICE)
+        publish_foreclosure_event(
+            foreclosure=foreclosure,
+            payment_reference=payment_reference
         )
-
-        summary.total_outstanding = 0
-        summary.principal_outstanding = 0
-        summary.interest_outstanding = 0
-        summary.status = "CLOSED"
-        summary.closed_at = timezone.now()
-        summary.save()
 
         return {
             "success": True,
-            "message": "Loan foreclosed successfully"
+            "message": "Foreclosure completed successfully"
         }
