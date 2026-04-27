@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.utils import timezone
 from ..models import LoanForeclosure
-from ..event.foreclosure_event import publish_foreclosure_event
+from ..kafka.event.foreclosure_event import publish_foreclosure_event
 
 # adjust imports
 from ..models import LoanEmiSchedule, LoanRepaymentSummary

@@ -1,6 +1,8 @@
 from django.utils import timezone
-from ..kafka.kafka_utils.kafka_producer import producer
-from ..kafka.kafka_utils.kafka_config import TOPICS
+from ..kafka_utils.kafka_producer import KafkaEventProducer
+from ..kafka_utils.kafka_config import TOPICS
+
+producer = KafkaEventProducer()
 
 
 def publish_foreclosure_event(foreclosure, payment_reference=None):

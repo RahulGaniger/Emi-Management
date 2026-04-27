@@ -9,5 +9,7 @@ __all__ = [
     "LoanEmiSchedule", 
     "LoanEmiPayment", 
     "LoanRepaymentSummary",
-    "EMIEventInbox", "LoanForeclosure", "LoanExtension"
+    "LoanExtension",
+    "LoanForeclosure",
+    "EMIEventInbox",
 ]
