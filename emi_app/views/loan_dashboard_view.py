@@ -88,6 +88,7 @@ class LoanDashboardView(APIView):
 
             next_emi_data = {
                 "emi_number": next_emi.emi_number,
+                "emi_id" :next_emi.id,
                 "due_date": next_emi.due_date,
                 "total_due": next_emi.total_due,
                 "paid_amount": next_emi.paid_amount,
