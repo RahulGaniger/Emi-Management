@@ -13,8 +13,13 @@ class LoanEmiSchedule(models.Model):
 
     # EMI breakdown (from engine)
     emi_amount = models.DecimalField(max_digits=14, decimal_places=2)
-    principal_paid = models.DecimalField(max_digits=14, decimal_places=2)
-    interest_paid = models.DecimalField(max_digits=14, decimal_places=2)
+
+    principal_amount = models.DecimalField(max_digits=14, decimal_places=2)
+    interest_amount = models.DecimalField(max_digits=14, decimal_places=2)
+
+    principal_paid = models.DecimalField(max_digits=14, decimal_places=2, default=0)
+    interest_paid = models.DecimalField(max_digits=14, decimal_places=2, default=0)
+
     outstanding_balance = models.DecimalField(max_digits=14, decimal_places=2)
 
     # 🔥 IMPORTANT (from your API response)

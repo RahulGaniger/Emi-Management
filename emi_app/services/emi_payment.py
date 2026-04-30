@@ -34,11 +34,15 @@ def make_payment(data):
         )
 
     # 🔥 Split logic
-    interest_due = schedule.interest_paid - Decimal("0")  # total interest for EMI
-    principal_due = schedule.principal_paid
+    interest_due = schedule.interest_amount - schedule.interest_paid
+    principal_due = schedule.principal_amount - schedule.principal_paid
 
     interest_paid = min(amount, interest_due)
     principal_paid = amount - interest_paid
+
+    # update schedule tracking
+    schedule.interest_paid += interest_paid
+    schedule.principal_paid += principal_paid
 
     # 🔥 Create payment record
     LoanEmiPayment.objects.create(
@@ -65,6 +69,12 @@ def make_payment(data):
 
     schedule.save()
 
+    # 🔥 Validate against summary outstanding
+    if amount > summary.outstanding_amount:
+        raise Exception(
+            f"Payment exceeds loan outstanding. Remaining: {summary.outstanding_amount}"
+        )
+
     # 🔥 Update summary
     summary.total_amount_paid += amount
     summary.total_principal_paid += principal_paid
@@ -73,11 +83,12 @@ def make_payment(data):
     # ✅ Recalculate instead of subtract
     calculated_outstanding = summary.total_loan_amount - summary.total_amount_paid
     summary.outstanding_amount = max(calculated_outstanding, Decimal("0.00"))
+
+    summary.outstanding_principal = max(
+    summary.total_loan_amount - summary.total_principal_paid,
+    Decimal("0.00")
+)
     
-    if amount > summary.outstanding_amount:
-        raise Exception(
-            f"Payment exceeds loan outstanding. Remaining: {summary.outstanding_amount}"
-        )
     summary.last_payment_date = data.get("payment_date", timezone.now())
     summary.save()
 
